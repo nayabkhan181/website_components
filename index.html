@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebParts Lab — Learn Website Components Live</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       TOP APPLICATION BAR
+       Contains brand logo, instant search, favorites filter,
+       and the theme customizer toggle.
+  ========================================================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button
+        id="mobileMenuBtn"
+        class="icon-btn mobile-only"
+        type="button"
+        aria-label="Open component navigation"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <button id="brandHomeBtn" class="brand" type="button" title="View all components overview">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <rect x="14" y="14" width="7" height="7" rx="1.5" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>WebParts Lab</strong>
+          <small>Interactive Component Guide</small>
+        </span>
+      </button>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search components (e.g. navbar, modal, form, pricing)..."
+          aria-label="Search components"
+          autocomplete="off"
+        />
+        <kbd class="search-kbd" title="Press / to focus search">/</kbd>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button
+        id="favoritesFilterBtn"
+        class="pill-btn"
+        type="button"
+        aria-pressed="false"
+        title="Show only favorite components"
+      >
+        <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 21s-7-4.5-9.5-8.5C.5 9.2 2.2 5 6 5c2.2 0 4 1.3 5 3 1-1.7 2.8-3 5-3 3.8 0 5.5 4.2 3.5 7.5C19 16.5 12 21 12 21z" />
+        </svg>
+        <span>Favorites</span>
+        <span id="favoritesCount" class="count-badge">0</span>
+      </button>
+
+      <button
+        id="customizerToggleBtn"
+        class="pill-btn primary-outline"
+        type="button"
+        aria-expanded="false"
+        aria-controls="customizerDrawer"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        <span class="hide-xs">Customize</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN SHELL: SIDEBAR + WORKSPACE + CUSTOMIZER DRAWER
+  ========================================================== -->
+  <div class="app-shell">
+    <!-- Mobile backdrop for sidebar -->
+    <div id="sidebarBackdrop" class="backdrop hidden" aria-hidden="true"></div>
+
+    <!-- LEFT SIDEBAR: Categories, Filters & Component List -->
+    <aside id="sidebar" class="sidebar" aria-label="Component catalog">
+      <div class="sidebar-section">
+        <div class="sidebar-heading-row">
+          <h2 class="sidebar-heading">Categories</h2>
+          <button id="overviewBtn" class="text-link-btn" type="button">All Cards</button>
+        </div>
+        <div id="categoryChips" class="chip-group" role="tablist" aria-label="Filter by category"></div>
+      </div>
+
+      <div class="sidebar-section filters-section">
+        <h2 class="sidebar-heading">Filters</h2>
+        <div class="filter-row">
+          <label class="filter-label" for="difficultyFilter">Level</label>
+          <select id="difficultyFilter" class="select-input">
+            <option value="all">All levels</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+          </select>
+        </div>
+        <div class="filter-row">
+          <label class="filter-label" for="techFilter">Code</label>
+          <select id="techFilter" class="select-input">
+            <option value="all">Any stack</option>
+            <option value="css-only">HTML + CSS only</option>
+            <option value="with-js">Includes JavaScript</option>
+          </select>
+        </div>
+        <button id="clearFiltersBtn" class="clear-filters-btn hidden" type="button">
+          Reset all filters
+        </button>
+      </div>
+
+      <div class="sidebar-section list-section">
+        <div class="sidebar-heading-row">
+          <h2 class="sidebar-heading">Components</h2>
+          <span id="visibleCountLabel" class="muted-small">0 shown</span>
+        </div>
+        <nav id="componentList" class="component-list" aria-label="Components"></nav>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT WORKSPACE -->
+    <main id="workspace" class="workspace">
+      <!-- OVERVIEW GRID VIEW (Shown when clicking All Cards / Brand) -->
+      <section id="overviewView" class="overview-view hidden" aria-label="All components gallery">
+        <div class="overview-hero">
+          <div>
+            <span class="eyebrow">Beginner-Friendly UI Playground</span>
+            <h1>Learn Modern Website Components by Trying Them Live</h1>
+            <p>
+              Pick any building block below to test it across desktop, tablet, and mobile screens,
+              switch visual styles, customize design tokens, and copy clean HTML, CSS, and JavaScript.
+            </p>
+          </div>
+          <div class="overview-stats">
+            <div class="stat-pill">
+              <strong id="statTotalComponents">0</strong>
+              <span>Components</span>
+            </div>
+            <div class="stat-pill">
+              <strong id="statTotalStyles">0</strong>
+              <span>Live Styles</span>
+            </div>
+            <div class="stat-pill">
+              <strong>3</strong>
+              <span>Screen Sizes</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="overviewGrid" class="overview-grid"></div>
+        <div id="overviewEmpty" class="empty-state hidden">
+          <h3>No components match your filters</h3>
+          <p>Try clearing your search or switching category/difficulty filters.</p>
+          <button id="emptyResetBtn" class="pill-btn primary-solid" type="button">Reset Filters</button>
+        </div>
+      </section>
+
+      <!-- COMPONENT DETAIL STUDIO VIEW -->
+      <section id="detailView" class="detail-view" aria-label="Component studio">
+        <!-- Component Header -->
+        <div class="detail-header">
+          <div class="detail-title-group">
+            <div class="detail-badges">
+              <span id="detailCategoryBadge" class="badge category-badge">Category</span>
+              <span id="detailDifficultyBadge" class="badge level-badge">Beginner</span>
+              <span id="detailTechBadge" class="badge tech-badge">HTML + CSS</span>
+            </div>
+            <h1 id="detailTitle">Component Title</h1>
+            <p id="detailTagline" class="detail-tagline">Short description of this component.</p>
+          </div>
+
+          <div class="detail-actions">
+            <button id="detailFavoriteBtn" class="pill-btn" type="button" aria-pressed="false">
+              <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 21s-7-4.5-9.5-8.5C.5 9.2 2.2 5 6 5c2.2 0 4 1.3 5 3 1-1.7 2.8-3 5-3 3.8 0 5.5 4.2 3.5 7.5C19 16.5 12 21 12 21z" />
+              </svg>
+              <span id="detailFavoriteLabel">Save Favorite</span>
+            </button>
+            <button id="backToGridBtn" class="pill-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
+              <span>Browse All</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Style & Responsive Viewport Toolbar -->
+        <div class="studio-toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">Style:</span>
+            <div id="variantTabs" class="segmented-control" role="tablist" aria-label="Component styles"></div>
+          </div>
+
+          <div class="toolbar-group viewport-group">
+            <span class="toolbar-label">Screen:</span>
+            <div class="segmented-control" role="group" aria-label="Preview screen size">
+              <button class="seg-btn active" type="button" data-viewport="desktop" title="Desktop preview (100%)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="14" rx="2" />
+                  <path d="M8 20h8M12 18v2" stroke-linecap="round" />
+                </svg>
+                <span>Desktop</span>
+              </button>
+              <button class="seg-btn" type="button" data-viewport="tablet" title="Tablet preview (768px)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="5" y="2" width="14" height="20" rx="2" />
+                  <circle cx="12" cy="18" r="1" fill="currentColor" />
+                </svg>
+                <span>Tablet</span>
+              </button>
+              <button class="seg-btn" type="button" data-viewport="mobile" title="Mobile preview (375px)">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="7" y="2" width="10" height="20" rx="2" />
+                  <path d="M11 18h2" stroke-linecap="round" />
+                </svg>
+                <span>Mobile</span>
+              </button>
+            </div>
+            <button id="reloadPreviewBtn" class="icon-btn subtle" type="button" title="Reset interactive preview state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M3 3v5h5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Interactive Preview Stage -->
+        <div class="preview-card">
+          <div class="preview-bar">
+            <div class="preview-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span id="previewMetaLabel" class="preview-meta">Desktop • Responsive Width</span>
+            <span id="variantNoteBadge" class="variant-note">Interactive Live Preview</span>
+          </div>
+
+          <div class="preview-stage">
+            <div id="previewFrameWrap" class="preview-frame-wrap viewport-desktop">
+              <iframe
+                id="previewIframe"
+                title="Live component preview"
+                class="preview-iframe"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lower Learning Area: Explanation + Code -->
+        <div class="learn-grid">
+          <!-- Beginner Explanation Panel -->
+          <article class="learn-card explanation-card">
+            <div class="card-header">
+              <h2>How It Works</h2>
+              <span class="card-subtitle">Simple explanation</span>
+            </div>
+            <div class="explanation-body">
+              <div class="explain-block">
+                <h3>What is it?</h3>
+                <p id="explainWhat"></p>
+              </div>
+              <div class="explain-block">
+                <h3>When should you use it?</h3>
+                <p id="explainWhen"></p>
+              </div>
+              <div class="explain-block">
+                <h3>Key parts to study</h3>
+                <ul id="explainParts" class="parts-list"></ul>
+              </div>
+              <div class="tip-callout">
+                <strong>Beginner &amp; Accessibility Tip:</strong>
+                <p id="explainTip"></p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Copy & Study Code Panel -->
+          <article class="learn-card code-card">
+            <div class="card-header code-header">
+              <div class="code-tabs" role="tablist" aria-label="Code languages">
+                <button class="code-tab active" type="button" data-lang="html">HTML</button>
+                <button class="code-tab" type="button" data-lang="css">CSS</button>
+                <button class="code-tab" type="button" data-lang="js" id="jsCodeTab">JS</button>
+                <button class="code-tab" type="button" data-lang="tokens" title="Copy your customized CSS variables">Theme CSS</button>
+              </div>
+              <div class="code-actions">
+                <button id="wrapToggleBtn" class="mini-btn" type="button" aria-pressed="false" title="Toggle line wrapping">
+                  Wrap
+                </button>
+                <button id="copyFullBtn" class="mini-btn" type="button" title="Copy a complete standalone HTML file you can open in a browser">
+                  Copy Full Page
+                </button>
+                <button id="copyCodeBtn" class="mini-btn primary" type="button">
+                  Copy Code
+                </button>
+              </div>
+            </div>
+
+            <div class="code-body">
+              <pre id="codeViewer" class="code-viewer"><code id="codeContent"></code></pre>
+            </div>
+            <div class="code-footer">
+              <span id="codeHintText">Clean, commented HTML ready to copy and study.</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- RIGHT DRAWER: LIVE THEME CUSTOMIZER -->
+    <aside id="customizerDrawer" class="customizer-drawer" aria-label="Customize component styles" aria-hidden="true">
+      <div class="customizer-header">
+        <div>
+          <h2>Customize Style</h2>
+          <p>Changes apply live to all previews &amp; Theme CSS</p>
+        </div>
+        <button id="closeCustomizerBtn" class="icon-btn" type="button" aria-label="Close customizer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 6l12 12M18 6l-12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="customizer-body">
+        <!-- Colors -->
+        <div class="custom-group">
+          <label class="custom-label">Accent Color</label>
+          <div id="colorSwatches" class="swatch-grid"></div>
+          <div class="color-picker-row">
+            <span>Custom color:</span>
+            <input id="customColorPicker" type="color" value="#4f46e5" aria-label="Pick custom accent color" />
+            <code id="customColorHex">#4f46e5</code>
+          </div>
+        </div>
+
+        <!-- Surface Mode -->
+        <div class="custom-group">
+          <label class="custom-label">Preview Surface</label>
+          <div class="segmented-control full-width" id="surfaceModeControl">
+            <button type="button" class="seg-btn active" data-surface="light">Light</button>
+            <button type="button" class="seg-btn" data-surface="warm">Warm</button>
+            <button type="button" class="seg-btn" data-surface="dark">Dark</button>
+          </div>
+        </div>
+
+        <!-- Font Size -->
+        <div class="custom-group">
+          <div class="custom-label-row">
+            <label class="custom-label" for="fontSizeSlider">Font Size</label>
+            <span id="fontSizeValue" class="value-chip">16px</span>
+          </div>
+          <input id="fontSizeSlider" type="range" min="13" max="20" step="1" value="16" />
+          <div class="range-hints"><span>13px</span><span>16px</span><span>20px</span></div>
+        </div>
+
+        <!-- Spacing -->
+        <div class="custom-group">
+          <div class="custom-label-row">
+            <label class="custom-label" for="spacingSlider">Spacing Scale</label>
+            <span id="spacingValue" class="value-chip">1.0x</span>
+          </div>
+          <input id="spacingSlider" type="range" min="0.75" max="1.35" step="0.05" value="1" />
+          <div class="range-hints"><span>Compact</span><span>Normal</span><span>Relaxed</span></div>
+        </div>
+
+        <!-- Borders: Radius & Width -->
+        <div class="custom-group">
+          <div class="custom-label-row">
+            <label class="custom-label" for="radiusSlider">Corner Radius</label>
+            <span id="radiusValue" class="value-chip">12px</span>
+          </div>
+          <input id="radiusSlider" type="range" min="0" max="24" step="2" value="12" />
+          <div class="range-hints"><span>Sharp (0px)</span><span>Rounded</span><span>Pill (24px)</span></div>
+        </div>
+
+        <div class="custom-group">
+          <label class="custom-label">Border Thickness</label>
+          <div class="segmented-control full-width" id="borderWidthControl">
+            <button type="button" class="seg-btn" data-border="0px">None</button>
+            <button type="button" class="seg-btn active" data-border="1px">1px</button>
+            <button type="button" class="seg-btn" data-border="2px">2px</button>
+          </div>
+        </div>
+
+        <!-- Shadows -->
+        <div class="custom-group">
+          <label class="custom-label">Shadow Depth</label>
+          <div class="segmented-control full-width" id="shadowControl">
+            <button type="button" class="seg-btn" data-shadow="none">None</button>
+            <button type="button" class="seg-btn active" data-shadow="soft">Soft</button>
+            <button type="button" class="seg-btn" data-shadow="medium">Medium</button>
+            <button type="button" class="seg-btn" data-shadow="strong">Strong</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="customizer-footer">
+        <button id="resetThemeBtn" class="pill-btn full-width" type="button">
+          Reset to Defaults
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Copy confirmation toast -->
+  <div id="toastBanner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- Plain defer scripts work both over http:// and file:// without CORS errors -->
+  <script defer src="js/customizer.js"></script>
+  <script defer src="js/syntax.js"></script>
+  <script defer src="js/data-components-1.js"></script>
+  <script defer src="js/data-components-2.js"></script>
+  <script defer src="js/data-components-3.js"></script>
+  <script defer src="js/data-components-4.js"></script>
+  <script defer src="js/data-components-5.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
